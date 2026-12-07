@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const sidebar = document.querySelector('.sidebar');
   const nav = sidebar.querySelector('nav');
-  const links = [...nav.querySelectorAll('a')];
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = links.map(link => document.querySelector(link.hash));
   const toggle = document.querySelector('.menu-toggle');
   const close = document.querySelector('.menu-close');

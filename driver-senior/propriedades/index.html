@@ -1,0 +1,1195 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Manual de instalação, configuração e operação do driver de integração entre controladoras Hikvision e as plataformas Senior X e Senior XT.">
+      
+      
+      
+      
+        <link rel="prev" href="../guia-senior-xt/">
+      
+      
+        <link rel="next" href="../problemas/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.44">
+    
+    
+      
+        <title>Propriedades - Hikvision Driver — Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        
+        
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link rel="stylesheet" href="../theme.css">
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#propriedades" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Hikvision Driver — Manual" class="md-header__button md-logo" aria-label="Hikvision Driver — Manual" data-md-component="logo"><img src="../../assets/hikvision-logo.webp" width="154" height="45" alt="Hikvision"></a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hikvision Driver — Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Propriedades
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Hikvision Driver — Manual" class="md-nav__button md-logo" aria-label="Hikvision Driver — Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Hikvision Driver — Manual
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Início
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-senior-x/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Guia Senior X
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-senior-xt/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Guia Senior XT
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Propriedades
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Propriedades
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#propriedades-extensiveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      Propriedades extensíveis
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Propriedades extensíveis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#passo-1-criar-o-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Passo 1 — Criar o grupo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passo-2-selecionar-o-grupo-no-dispositivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Passo 2 — Selecionar o grupo no dispositivo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#as-chaves-que-o-driver-le" class="md-nav__link">
+    <span class="md-ellipsis">
+      As chaves que o driver lê
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#driveraddress" class="md-nav__link">
+    <span class="md-ellipsis">
+      driverAddress
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      model
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#username-e-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      username e password
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracao-do-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuração do driver
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuração do driver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#essenciais" class="md-nav__link">
+    <span class="md-ellipsis">
+      Essenciais
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senior-x" class="md-nav__link">
+    <span class="md-ellipsis">
+      Senior X
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senior-xt" class="md-nav__link">
+    <span class="md-ellipsis">
+      Senior XT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajuste-fino" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ajuste fino
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aplicando-mudancas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aplicando mudanças
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../problemas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Problemas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#propriedades-extensiveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      Propriedades extensíveis
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Propriedades extensíveis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#passo-1-criar-o-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Passo 1 — Criar o grupo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passo-2-selecionar-o-grupo-no-dispositivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Passo 2 — Selecionar o grupo no dispositivo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#as-chaves-que-o-driver-le" class="md-nav__link">
+    <span class="md-ellipsis">
+      As chaves que o driver lê
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#driveraddress" class="md-nav__link">
+    <span class="md-ellipsis">
+      driverAddress
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      model
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#username-e-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      username e password
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracao-do-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuração do driver
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuração do driver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#essenciais" class="md-nav__link">
+    <span class="md-ellipsis">
+      Essenciais
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senior-x" class="md-nav__link">
+    <span class="md-ellipsis">
+      Senior X
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senior-xt" class="md-nav__link">
+    <span class="md-ellipsis">
+      Senior XT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajuste-fino" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ajuste fino
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aplicando-mudancas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aplicando mudanças
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <section class="driver-tools" aria-label="Downloads do driver e do manual">
+<strong>Driver - Senior X/XT</strong>
+<p>Download disponível: versão <strong>2.2.3</strong> (ZIP, 3,71 MiB). O texto original do manual foi preservado e faz referência à versão 2.2.1.</p>
+<div class="driver-actions"><a class="driver-button" href="../../downloads/Hikvision%20Driver-Setup-2.2.3-Leve.zip" download>Baixar driver 2.2.3 (.zip) ↓</a><a class="driver-button secondary" href="../../downloads/Manual-Driver-Senior-X-XT.zip" download>Baixar manual (.zip) ↓</a></div>
+<p>Fonte: <a href="https://rdmss.github.io/md-hikvision-manual/" target="_blank" rel="noopener noreferrer">manual original</a>.</p>
+</section>
+<article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="propriedades">Propriedades<a class="headerlink" href="#propriedades" title="Permanent link">&para;</a></h1>
+<p>Duas coisas diferentes se chamam "propriedade" nesta integração, e confundi-las
+é fonte comum de erro.</p>
+<p>Pense assim: uma configura <strong>o driver</strong>, a outra configura <strong>cada equipamento</strong>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Onde fica</th>
+<th>Quem edita</th>
+<th>Vale para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Configuração do driver</strong></td>
+<td>Arquivo <code>middleware.properties</code>, no servidor</td>
+<td>Você, pela tela <code>/config</code></td>
+<td>A instalação inteira</td>
+</tr>
+<tr>
+<td><strong>Propriedades extensíveis</strong></td>
+<td>Cadastro do dispositivo, dentro da Senior</td>
+<td>Você, na plataforma</td>
+<td>Um equipamento só</td>
+</tr>
+</tbody>
+</table>
+<p>Se um único equipamento se comporta diferente dos outros, o problema tende a
+estar nas extensíveis. Se <strong>nada</strong> funciona, olhe a configuração do driver.</p>
+<hr />
+<h2 id="propriedades-extensiveis">Propriedades extensíveis<a class="headerlink" href="#propriedades-extensiveis" title="Permanent link">&para;</a></h2>
+<p>São valores que a plataforma repassa ao driver sem interpretar. É por aí que o
+driver descobre <strong>para onde o equipamento deve mandar os eventos</strong>.</p>
+<p>O funcionamento envolve <strong>duas telas</strong>, e confundi-las é fonte de erro:</p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Tela</th>
+<th>O que se faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Grupo de propriedades extensíveis</strong></td>
+<td>Cria-se um grupo com as chaves e valores</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Cadastro de dispositivos</strong></td>
+<td>Seleciona-se o grupo na lista</td>
+</tr>
+</tbody>
+</table>
+<p>No dispositivo você <strong>não digita</strong> chave e valor — escolhe um grupo já pronto. Se
+o grupo que você precisa não aparece na lista, ele ainda não foi criado.</p>
+<h3 id="passo-1-criar-o-grupo">Passo 1 — Criar o grupo<a class="headerlink" href="#passo-1-criar-o-grupo" title="Permanent link">&para;</a></h3>
+<p>Em <strong>Gestão de Acesso e Segurança → Grupo de propriedades extensíveis</strong>, clique
+em <strong>Adicionar</strong>, dê um nome ao grupo e cadastre as propriedades.</p>
+<p>Para este driver, o grupo precisa de apenas duas:</p>
+<p><img alt="Grupo de propriedades extensíveis do driver" loading="lazy" src="../assets/telas/senior-x-grupo-isapi.jpg" /></p>
+<p><em>Grupo nomeado <code>ISAPI</code>, com as duas propriedades que o driver lê. O endereço está
+borrado nesta imagem.</em></p>
+<table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th style="text-align: center;">Obrigatório</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>driverAddress</code></td>
+<td style="text-align: center;"><strong>✓</strong></td>
+<td><code>http://&lt;ip-do-driver&gt;:5000</code></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td style="text-align: center;"></td>
+<td>Identificação livre do equipamento</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Não reaproveite grupos de outras integrações</p>
+<p>Ambientes que já usam outros equipamentos costumam ter grupos com nomes
+parecidos — <code>Hikvision Device</code>, <code>Hikvision Leitora</code>, <code>MD400</code>, <code>Intelbras</code>.
+<strong>Eles não servem para este driver.</strong></p>
+<p>Um grupo de outra integração tem chaves completamente diferentes:</p>
+<p><img alt="Grupo de outra integração, com chaves que este driver não usa" loading="lazy" src="../assets/telas/senior-x-grupo-outro.jpg" /></p>
+<p><code>ipAddress</code>, <code>portNo</code>, <code>uri</code>, <code>protocolType</code>… Este driver <strong>não lê nenhuma
+delas</strong>. Ele monta a configuração de notificação por conta própria e só
+precisa do <code>driverAddress</code>.</p>
+<p>Selecionar um grupo desses no dispositivo faz a integração falhar exatamente
+como se nada tivesse sido configurado. <strong>Na dúvida, crie um grupo novo.</strong></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Por que só duas propriedades bastam</p>
+<p>O driver preenche sozinho o resto da configuração de notificação do
+equipamento: o caminho <code>/api/v1/isapi</code>, o protocolo HTTP, o formato JSON e a
+ausência de autenticação são fixos no código. Do <code>driverAddress</code> ele extrai
+apenas o endereço e a porta.</p>
+<p>Por isso não adianta cadastrar <code>uri</code>, <code>protocolType</code> ou <code>portNo</code> — seriam
+ignorados.</p>
+</div>
+<h3 id="passo-2-selecionar-o-grupo-no-dispositivo">Passo 2 — Selecionar o grupo no dispositivo<a class="headerlink" href="#passo-2-selecionar-o-grupo-no-dispositivo" title="Permanent link">&para;</a></h3>
+<p>No cadastro do dispositivo, campo <strong>Propriedades extensíveis</strong>:</p>
+<p><img alt="Campo Propriedades extensíveis no cadastro de dispositivos" loading="lazy" src="../assets/telas/senior-x-dispositivo.jpg" /></p>
+<p><em>Valores do ambiente borrados nesta imagem.</em></p>
+<h3 id="as-chaves-que-o-driver-le">As chaves que o driver lê<a class="headerlink" href="#as-chaves-que-o-driver-le" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Chave</th>
+<th style="text-align: center;">Obrigatória</th>
+<th>Plataforma</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>driverAddress</code></td>
+<td style="text-align: center;"><strong>✓</strong></td>
+<td>X e XT</td>
+<td>Endereço do driver gravado no equipamento, para onde ele envia os eventos</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td style="text-align: center;"></td>
+<td>X e XT</td>
+<td>Identificação do equipamento; aparece no painel de diagnóstico</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td style="text-align: center;"></td>
+<td>XT</td>
+<td>Usuário daquele equipamento; sobrepõe a configuração global</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td style="text-align: center;"></td>
+<td>XT</td>
+<td>Senha daquele equipamento; sobrepõe a configuração global</td>
+</tr>
+</tbody>
+</table>
+<h3 id="driveraddress"><code>driverAddress</code><a class="headerlink" href="#driveraddress" title="Permanent link">&para;</a></h3>
+<p>É a propriedade mais importante das quatro. Ela responde a uma pergunta simples:
+<strong>para qual endereço a catraca deve mandar os eventos?</strong></p>
+<p>O driver lê esse valor e o grava dentro do equipamento. A partir daí, toda vez
+que alguém passa, a catraca envia o evento para lá.</p>
+<p>Formato: <code>http://&lt;endereço-do-driver&gt;:&lt;porta&gt;</code>, por exemplo
+<code>http://10.20.0.5:5000</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Você pode definir o endereço uma vez só, para toda a frota</p>
+<p>O driver procura primeiro a propriedade <code>driverAddress</code> do dispositivo. Se
+ela estiver vazia, usa a chave <code>seniorxt.ext.server.address</code> da configuração
+do driver.</p>
+<p>Numa instalação em que todos os equipamentos apontam para o mesmo servidor —
+o caso mais comum — preencher a chave global é bem mais simples do que
+repetir o endereço em cada dispositivo. Reserve a propriedade por dispositivo
+para as exceções.</p>
+<p>Apesar do prefixo <code>seniorxt.</code>, <strong>essa alternativa vale para as duas
+plataformas</strong>.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Se as duas estiverem vazias, o equipamento nunca é configurado</p>
+<p>O provisionamento falha com <code>Extensible Property driverAddress not found</code>, e
+o equipamento não passa a reportar passagens.</p>
+<p>É a causa daquele "instalei tudo e nada acontece" que sobrevive mesmo com o
+firewall correto: o caminho de rede está aberto, mas ninguém disse à catraca
+que ela deve usá-lo.</p>
+</div>
+<p>Quatro regras que costumam ser violadas:</p>
+<ol>
+<li><strong>Use o endereço que o equipamento enxerga</strong>, não o que você enxerga do seu
+   computador. Nunca <code>localhost</code> — para a catraca, <code>localhost</code> é ela mesma.</li>
+<li><strong>Se driver e equipamento estão em redes diferentes</strong>, use o endereço
+   roteável entre elas, não o IP interno de outra VLAN.</li>
+<li><strong>A porta tem de bater</strong> com <code>middleware.api.port</code> (5000 por padrão).</li>
+<li><strong>O IP precisa ser fixo.</strong> O valor fica gravado dentro do equipamento; se o
+   servidor mudar de IP, as catracas continuam mandando para o endereço antigo e
+   os eventos simplesmente param de chegar.</li>
+</ol>
+<h3 id="model"><code>model</code><a class="headerlink" href="#model" title="Permanent link">&para;</a></h3>
+<p>Identifica o modelo do equipamento e aparece na coluna correspondente do painel
+de diagnóstico. Não é obrigatória, mas facilita o suporte: sem ela, a coluna
+fica vazia e fica difícil saber com que equipamento se está lidando.</p>
+<h3 id="username-e-password"><code>username</code> e <code>password</code><a class="headerlink" href="#username-e-password" title="Permanent link">&para;</a></h3>
+<p>Só em Senior XT. Servem para equipamentos que exigem login.</p>
+<p>Funcionam em cascata: <strong>se estiverem preenchidas no dispositivo, valem para
+ele</strong>; se não, o driver usa <code>seniorxt.ext.username</code> e <code>seniorxt.ext.password</code> da
+configuração geral.</p>
+<p>Na prática, preencha a configuração geral com a credencial que a maioria usa, e
+só informe aqui os equipamentos que fogem à regra.</p>
+<hr />
+<h2 id="configuracao-do-driver">Configuração do driver<a class="headerlink" href="#configuracao-do-driver" title="Permanent link">&para;</a></h2>
+<p>Fica em <code>middleware.properties</code>, no diretório de instalação, no formato
+<code>chave=valor</code>. A maior parte é editável pela tela <code>/config</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Esta tabela é verificada automaticamente</p>
+<p>Um teste na esteira compara esta página com as chaves realmente lidas pelo
+código. Chave nova sem documentação, ou documentação de chave inexistente,
+reprova o build.</p>
+</div>
+<h3 id="essenciais">Essenciais<a class="headerlink" href="#essenciais" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Chave</th>
+<th style="text-align: center;">Obrig.</th>
+<th>Default</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thirdpart</code></td>
+<td style="text-align: center;">✓</td>
+<td><em>(vazio)</em></td>
+<td>Plataforma: <code>seniorx</code> ou <code>seniorxt</code>. Sem valor válido o driver sobe sem integração</td>
+</tr>
+<tr>
+<td><code>middleware.api.port</code></td>
+<td style="text-align: center;">✓</td>
+<td><code>5000</code></td>
+<td>Porta em que o driver escuta. <strong>É a que os equipamentos precisam alcançar</strong></td>
+</tr>
+<tr>
+<td><code>middleware.api.user</code></td>
+<td style="text-align: center;"></td>
+<td><code>admin</code></td>
+<td>Usuário do painel</td>
+</tr>
+<tr>
+<td><code>middleware.api.password</code></td>
+<td style="text-align: center;"></td>
+<td><em>(vazio)</em></td>
+<td>Senha do painel. Vazia = sem login</td>
+</tr>
+<tr>
+<td><code>middleware.api.allowlist</code></td>
+<td style="text-align: center;"></td>
+<td><em>(vazio)</em></td>
+<td>IPs autorizados, separados por vírgula. Vazio = todos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="senior-x">Senior X<a class="headerlink" href="#senior-x" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Chave</th>
+<th style="text-align: center;">Obrig.</th>
+<th>Default</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seniorx.driver_key</code></td>
+<td style="text-align: center;">✓</td>
+<td><em>(vazio)</em></td>
+<td><strong>Segredo.</strong> Identifica esta instalação. Sem ela o canal de pendências não sobe</td>
+</tr>
+<tr>
+<td><code>seniorx.api.url</code></td>
+<td style="text-align: center;">✓</td>
+<td><code>https://sam-api.senior.com.br/sdk/v1</code></td>
+<td>Endpoint REST. Editável só pelo arquivo</td>
+</tr>
+<tr>
+<td><code>seniorx.websocket.url</code></td>
+<td style="text-align: center;">✓</td>
+<td><code>wss://sam-api.senior.com.br/websocket/pendency</code></td>
+<td>Canal de pendências. Editável só pelo arquivo</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">As duas URLs não aparecem na tela</p>
+<p>São filtradas do painel e apontam para a produção da Senior. Para outro
+ambiente, edite o arquivo e reinicie o serviço.</p>
+</div>
+<h3 id="senior-xt">Senior XT<a class="headerlink" href="#senior-xt" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Chave</th>
+<th style="text-align: center;">Obrig.</th>
+<th>Default</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seniorxt.server</code></td>
+<td style="text-align: center;">✓</td>
+<td><em>(vazio)</em></td>
+<td>Endereço da Concentradora</td>
+</tr>
+<tr>
+<td><code>seniorxt.port</code></td>
+<td style="text-align: center;">✓</td>
+<td><em>(vazio)</em></td>
+<td>Porta TCP da Concentradora</td>
+</tr>
+<tr>
+<td><code>seniorxt.csmservlet</code></td>
+<td style="text-align: center;">✓</td>
+<td><em>(vazio)</em></td>
+<td>Servlet CSM, usado na consulta de fotos</td>
+</tr>
+<tr>
+<td><code>seniorxt.driver</code></td>
+<td style="text-align: center;">✓</td>
+<td><em>(vazio)</em></td>
+<td>Driver ID, o mesmo cadastrado na Senior</td>
+</tr>
+<tr>
+<td><code>seniorxt.certificate</code></td>
+<td style="text-align: center;">✓</td>
+<td><code>HIK.CER</code></td>
+<td>Nome do arquivo de certificado no diretório de instalação</td>
+</tr>
+<tr>
+<td><code>seniorxt.ext.username</code></td>
+<td style="text-align: center;"></td>
+<td><em>(vazio)</em></td>
+<td>Usuário dos equipamentos, global</td>
+</tr>
+<tr>
+<td><code>seniorxt.ext.password</code></td>
+<td style="text-align: center;"></td>
+<td><em>(vazio)</em></td>
+<td>Senha dos equipamentos, global</td>
+</tr>
+<tr>
+<td><code>seniorxt.ext.server.address</code></td>
+<td style="text-align: center;"></td>
+<td><em>(vazio)</em></td>
+<td><strong>Endereço do driver para toda a frota.</strong> Usado quando a propriedade <code>driverAddress</code> do dispositivo está vazia. Vale para as duas plataformas, apesar do prefixo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ajuste-fino">Ajuste fino<a class="headerlink" href="#ajuste-fino" title="Permanent link">&para;</a></h3>
+<p>Nenhuma é obrigatória e todas já têm um valor padrão adequado à maioria das
+instalações. Ficam comentadas no arquivo <code>middleware.properties.example</code> —
+descomente só a que precisar mudar.</p>
+<div class="admonition tip">
+<p class="admonition-title">Não ajuste preventivamente</p>
+<p>Mexer nesses valores sem um sintoma concreto costuma criar problema em vez de
+evitar. Só altere quando o comportamento observado justificar — por exemplo,
+equipamentos oscilando entre online e offline numa rede lenta.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Chave</th>
+<th>Default</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seniorx.remotecheck.timeout</code></td>
+<td><code>15</code></td>
+<td>Segundos que o equipamento aguarda a resposta da validação</td>
+</tr>
+<tr>
+<td><code>seniorx.keepalive.device.interval</code></td>
+<td><code>30</code></td>
+<td>Segundos entre ciclos de sondagem dos dispositivos</td>
+</tr>
+<tr>
+<td><code>seniorx.keepalive.device.parallelism</code></td>
+<td><code>32</code></td>
+<td>Sondas simultâneas por ciclo</td>
+</tr>
+<tr>
+<td><code>seniorx.keepalive.device.timeout</code></td>
+<td><code>10</code></td>
+<td>Segundos por tentativa de sonda</td>
+</tr>
+<tr>
+<td><code>seniorx.keepalive.device.sendtimeout</code></td>
+<td><code>30</code></td>
+<td>Segundos para enviar o status à Senior</td>
+</tr>
+<tr>
+<td><code>seniorx.keepalive.device.retries</code></td>
+<td><code>2</code></td>
+<td>Tentativas extras para dispositivo online; evita falso offline</td>
+</tr>
+<tr>
+<td><code>seniorx.keepalive.device.failthreshold</code></td>
+<td><code>3</code></td>
+<td>Falhas consecutivas antes de reportar offline</td>
+</tr>
+<tr>
+<td><code>seniorx.keepalive.device.resync</code></td>
+<td><code>300</code></td>
+<td>Segundos entre execuções do resync</td>
+</tr>
+<tr>
+<td><code>seniorx.keepalive.driver.interval</code></td>
+<td><code>60</code></td>
+<td>Segundos entre keepalives do driver com a Senior</td>
+</tr>
+<tr>
+<td><code>seniorx.eventretry.maxretries</code></td>
+<td><code>2880</code></td>
+<td>Tentativas por evento na fila de reenvio. Só Senior X</td>
+</tr>
+<tr>
+<td><code>seniorx.eventretry.ttl.hours</code></td>
+<td><code>72</code></td>
+<td>Validade do evento na fila. Só Senior X</td>
+</tr>
+<tr>
+<td><code>middleware.device.configure.parallelism</code></td>
+<td><code>16</code></td>
+<td>Dispositivos configurados em paralelo</td>
+</tr>
+<tr>
+<td><code>middleware.threadpool.minthreads</code></td>
+<td><code>max(64, núcleos × 8)</code></td>
+<td>Piso de threads. <code>0</code> usa o default do runtime</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">O prefixo <code>seniorx.</code> do keepalive não restringe a plataforma</p>
+<p>As chaves de keepalive atendem também instalações <code>thirdpart=seniorxt</code>.</p>
+</div>
+<hr />
+<h2 id="aplicando-mudancas">Aplicando mudanças<a class="headerlink" href="#aplicando-mudancas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Como alterou</th>
+<th>Reinício</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pela tela <code>/config</code></td>
+<td>Automático</td>
+</tr>
+<tr>
+<td>Editando o arquivo</td>
+<td><strong>Manual:</strong> <code>sc stop</code> e <code>sc start</code></td>
+</tr>
+<tr>
+<td>Trocando o <code>HIK.CER</code></td>
+<td><strong>Manual</strong></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Hikvision Driver 2.2.1 — Manual do produto
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.expand", "navigation.top", "navigation.tracking", "content.tabs.link", "content.code.copy", "search.highlight", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

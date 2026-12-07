@@ -1,0 +1,1180 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Manual de instalação, configuração e operação do driver de integração entre controladoras Hikvision e as plataformas Senior X e Senior XT.">
+      
+      
+      
+      
+        <link rel="prev" href="../propriedades/">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.44">
+    
+    
+      
+        <title>Problemas - Hikvision Driver — Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        
+        
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link rel="stylesheet" href="../theme.css">
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#problemas" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Hikvision Driver — Manual" class="md-header__button md-logo" aria-label="Hikvision Driver — Manual" data-md-component="logo"><img src="../../assets/hikvision-logo.webp" width="154" height="45" alt="Hikvision"></a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hikvision Driver — Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Problemas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Hikvision Driver — Manual" class="md-nav__button md-logo" aria-label="Hikvision Driver — Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Hikvision Driver — Manual
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Início
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-senior-x/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Guia Senior X
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-senior-xt/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Guia Senior XT
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../propriedades/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Propriedades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Problemas
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Problemas
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#instalei-tudo-e-nenhuma-passagem-e-validada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Instalei tudo e nenhuma passagem é validada
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-catraca-nega-todo-mundo" class="md-nav__link">
+    <span class="md-ellipsis">
+      A catraca nega todo mundo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-painel-nao-abre" class="md-nav__link">
+    <span class="md-ellipsis">
+      O painel não abre
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dispositivo-sempre-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dispositivo sempre offline
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#carga-facial-falha" class="md-nav__link">
+    <span class="md-ellipsis">
+      Carga facial falha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eventos-nao-chegam-a-senior" class="md-nav__link">
+    <span class="md-ellipsis">
+      Eventos não chegam à Senior
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Eventos não chegam à Senior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reprocessar-dead-letter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reprocessar dead-letter
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-servico-nao-inicia" class="md-nav__link">
+    <span class="md-ellipsis">
+      O serviço não inicia
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mensagens-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mensagens de log
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mensagens de log">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuracao-e-inicializacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuração e inicialização
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexao-com-a-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conexão com a plataforma
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dispositivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dispositivos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cargas-e-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cargas e eventos
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perguntas-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Perguntas frequentes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#antes-de-abrir-um-chamado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Antes de abrir um chamado
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#instalei-tudo-e-nenhuma-passagem-e-validada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Instalei tudo e nenhuma passagem é validada
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-catraca-nega-todo-mundo" class="md-nav__link">
+    <span class="md-ellipsis">
+      A catraca nega todo mundo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-painel-nao-abre" class="md-nav__link">
+    <span class="md-ellipsis">
+      O painel não abre
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dispositivo-sempre-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dispositivo sempre offline
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#carga-facial-falha" class="md-nav__link">
+    <span class="md-ellipsis">
+      Carga facial falha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eventos-nao-chegam-a-senior" class="md-nav__link">
+    <span class="md-ellipsis">
+      Eventos não chegam à Senior
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Eventos não chegam à Senior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reprocessar-dead-letter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reprocessar dead-letter
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-servico-nao-inicia" class="md-nav__link">
+    <span class="md-ellipsis">
+      O serviço não inicia
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mensagens-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mensagens de log
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mensagens de log">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuracao-e-inicializacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuração e inicialização
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexao-com-a-plataforma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conexão com a plataforma
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dispositivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dispositivos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cargas-e-eventos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cargas e eventos
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perguntas-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Perguntas frequentes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#antes-de-abrir-um-chamado" class="md-nav__link">
+    <span class="md-ellipsis">
+      Antes de abrir um chamado
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <section class="driver-tools" aria-label="Downloads do driver e do manual">
+<strong>Driver - Senior X/XT</strong>
+<p>Download disponível: versão <strong>2.2.3</strong> (ZIP, 3,71 MiB). O texto original do manual foi preservado e faz referência à versão 2.2.1.</p>
+<div class="driver-actions"><a class="driver-button" href="../../downloads/Hikvision%20Driver-Setup-2.2.3-Leve.zip" download>Baixar driver 2.2.3 (.zip) ↓</a><a class="driver-button secondary" href="../../downloads/Manual-Driver-Senior-X-XT.zip" download>Baixar manual (.zip) ↓</a></div>
+<p>Fonte: <a href="https://rdmss.github.io/md-hikvision-manual/" target="_blank" rel="noopener noreferrer">manual original</a>.</p>
+</section>
+<article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="problemas">Problemas<a class="headerlink" href="#problemas" title="Permanent link">&para;</a></h1>
+<p>Encontre o sintoma na lista, siga a ação.</p>
+<div class="admonition tip">
+<p class="admonition-title">Um teste que economiza muito tempo</p>
+<p>Antes de investigar qualquer coisa, faça uma passagem de teste numa catraca e
+veja se ela aparece na aba <strong>Eventos</strong> do painel de diagnóstico.</p>
+<ul>
+<li><strong>Apareceu?</strong> A rede está certa. O problema é de dados: permissão,
+  credencial ou cadastro na Senior.</li>
+<li><strong>Não apareceu?</strong> O evento não está chegando. O problema é de rede ou da
+  propriedade <code>driverAddress</code> — e mexer em cadastro não vai resolver.</li>
+</ul>
+<p>Esse único teste separa dois mundos e evita a maior parte das investigações
+em direção errada.</p>
+</div>
+<hr />
+<h2 id="instalei-tudo-e-nenhuma-passagem-e-validada">Instalei tudo e nenhuma passagem é validada<a class="headerlink" href="#instalei-tudo-e-nenhuma-passagem-e-validada" title="Permanent link">&para;</a></h2>
+<p>O sintoma mais comum e o mais enganoso. Os dispositivos aparecem <strong>online</strong>, a
+carga de cartões conclui, o painel fica todo verde — e nenhuma passagem é
+validada.</p>
+<p>A explicação quase sempre é a mesma: o driver consegue falar com a catraca, mas
+a catraca não consegue falar com o driver. São caminhos independentes, e só o
+segundo entrega eventos. O painel verde reflete apenas o primeiro.</p>
+<p>Verifique nesta ordem:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Verificação</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>O endereço do driver está definido — na propriedade <strong><code>driverAddress</code></strong> do dispositivo <strong>ou</strong> na chave <code>seniorxt.ext.server.address</code>?</td>
+<td>Se as duas faltarem, o log traz <code>Extensible Property driverAddress not found</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Esse endereço é o que <strong>o equipamento</strong> enxerga?</td>
+<td>Não pode ser <code>localhost</code> nem IP de outra VLAN</td>
+</tr>
+<tr>
+<td>3</td>
+<td>O firewall libera <strong>equipamento → driver</strong> na porta 5000?</td>
+<td>Teste a partir do equipamento, não do servidor</td>
+</tr>
+<tr>
+<td>4</td>
+<td>O IP do servidor mudou depois da configuração?</td>
+<td>O endereço antigo continua gravado no equipamento</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Um dispositivo sem conjunto de propriedades selecionado falha diferente</p>
+<p>Em Senior X, se o dispositivo não tiver <strong>nenhum</strong> conjunto de propriedades
+extensíveis selecionado, a falha aparece como <code>NullReferenceException</code> no
+log, e não como a mensagem de <code>driverAddress not found</code>.</p>
+<p>Se você vir esse erro ao provisionar, comece conferindo se o campo
+<strong>Propriedades extensíveis</strong> do dispositivo está preenchido.</p>
+</div>
+<p>O driver enxergar o equipamento <strong>não prova</strong> que o equipamento enxerga o driver.
+São sentidos independentes, e só o segundo entrega eventos.</p>
+<hr />
+<h2 id="a-catraca-nega-todo-mundo">A catraca nega todo mundo<a class="headerlink" href="#a-catraca-nega-todo-mundo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Causa provável</th>
+<th>Como confirmar</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Senior inacessível</td>
+<td><code>/health</code> responde <code>503</code>, ou erros de API no log</td>
+<td>Restabeleça a conexão. <strong>Não há liberação local</strong></td>
+</tr>
+<tr>
+<td><code>seniorx.driver_key</code> ausente</td>
+<td>Log: <code>Configuração ausente: 'seniorx.driver_key'</code></td>
+<td>Preencha a chave</td>
+</tr>
+<tr>
+<td>Configuração incompleta</td>
+<td>Log: <code>propriedades obrigatorias faltando</code></td>
+<td>Preencha os campos listados</td>
+</tr>
+<tr>
+<td>Pessoa sem credencial no equipamento</td>
+<td>O evento aparece com negativa</td>
+<td>Rode a carga de credenciais pela Senior</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="o-painel-nao-abre">O painel não abre<a class="headerlink" href="#o-painel-nao-abre" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Causa provável</th>
+<th>Como confirmar</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serviço parado</td>
+<td><code>sc query HIKVISION-DRIVER</code> → <code>STOPPED</code></td>
+<td><code>sc start</code>; se não subir, veja o log</td>
+</tr>
+<tr>
+<td>Porta ocupada</td>
+<td><code>netstat -ano \| findstr :5000</code></td>
+<td>Troque a porta ou libere-a</td>
+</tr>
+<tr>
+<td>Bloqueado por allowlist</td>
+<td>Seu IP não está em <code>middleware.api.allowlist</code></td>
+<td>Inclua seu IP ou limpe o campo</td>
+</tr>
+<tr>
+<td>Firewall local</td>
+<td>Abre na máquina, não pela rede</td>
+<td>Libere a porta no Windows</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dispositivo-sempre-offline">Dispositivo sempre offline<a class="headerlink" href="#dispositivo-sempre-offline" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Causa provável</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equipamento inalcançável</td>
+<td>Verifique energia, rede e se o ISAPI está habilitado</td>
+</tr>
+<tr>
+<td>Credenciais erradas</td>
+<td>Revise <code>username</code>/<code>password</code> extensíveis ou <code>seniorxt.ext.*</code></td>
+</tr>
+<tr>
+<td>Rede lenta derrubando a sonda</td>
+<td>Aumente <code>seniorx.keepalive.device.timeout</code> e <code>.failthreshold</code></td>
+</tr>
+<tr>
+<td>Frota grande, detecção lenta</td>
+<td>Aumente <code>.parallelism</code> e reduza <code>.timeout</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="carga-facial-falha">Carga facial falha<a class="headerlink" href="#carga-facial-falha" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nenhuma pendência de carga chega</td>
+<td>Tecnologia biométrica não declarada no cadastro (Senior XT)</td>
+</tr>
+<tr>
+<td>Falha em <strong>todas</strong> as pessoas</td>
+<td>Servlet CSM inacessível, ou equipamento sem suporte</td>
+</tr>
+<tr>
+<td>Falha em pessoas isoladas</td>
+<td>Foto ausente, formato recusado ou rosto não detectado — o log traz o motivo</td>
+</tr>
+</tbody>
+</table>
+<p>A carga é por pessoa: uma falha individual não interrompe as demais.</p>
+<hr />
+<h2 id="eventos-nao-chegam-a-senior">Eventos não chegam à Senior<a class="headerlink" href="#eventos-nao-chegam-a-senior" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Indicador em <code>/diagnostic/data</code></th>
+<th>Significa</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retryQueueSize</code> crescendo</td>
+<td>Senior indisponível</td>
+<td>Nenhuma — reenvio automático</td>
+</tr>
+<tr>
+<td><code>deadLetterSize</code> acima de zero</td>
+<td>Rejeição permanente</td>
+<td><strong>Manual</strong> — ver abaixo</td>
+</tr>
+<tr>
+<td><code>inboxAddFailures</code> acima de zero</td>
+<td>Problema de disco</td>
+<td>Incidente de infraestrutura</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reprocessar-dead-letter">Reprocessar dead-letter<a class="headerlink" href="#reprocessar-dead-letter" title="Permanent link">&para;</a></h3>
+<p>A pasta <code>deadletter</code> guarda eventos que o driver desistiu de entregar — porque a
+Senior recusou de forma definitiva, ou porque passaram do prazo de tentativas.
+<strong>Eles ficam lá para sempre até alguém agir.</strong></p>
+<p>Diagnostique <strong>antes</strong> de reenviar. Se a Senior recusou por um cadastro que
+falta, devolver o arquivo à fila só produz outra recusa. Descubra o motivo no
+log, corrija a causa, e só então reenvie.</p>
+<div class="highlight"><pre><span></span><code><span class="k">move</span> C:\HikvisionDriver\events\deadletter\*.json C:\HikvisionDriver\events\
+</code></pre></div>
+<p>Mova um arquivo primeiro e confirme que foi aceito antes de mover o resto.</p>
+<hr />
+<h2 id="o-servico-nao-inicia">O serviço não inicia<a class="headerlink" href="#o-servico-nao-inicia" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>sc qc HIKVISION-DRIVER</code> — o caminho do executável está correto?</li>
+<li>Log mais recente — procure <code>Erro ao iniciar middleware</code></li>
+<li><code>netstat -ano | findstr :5000</code> — a porta está livre?</li>
+<li>O <code>middleware.properties</code> existe e é legível?</li>
+</ol>
+<hr />
+<h2 id="mensagens-de-log">Mensagens de log<a class="headerlink" href="#mensagens-de-log" title="Permanent link">&para;</a></h2>
+<p>Ficam em <code>C:\HikvisionDriver\log\log-AAAAMMDD.txt</code>. Use Ctrl+F com um trecho.</p>
+<h3 id="configuracao-e-inicializacao">Configuração e inicialização<a class="headerlink" href="#configuracao-e-inicializacao" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mensagem</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Extensible Property driverAddress not found</code></td>
+<td>Defina o endereço do driver: na propriedade <code>driverAddress</code> do dispositivo, ou na chave global <code>seniorxt.ext.server.address</code></td>
+</tr>
+<tr>
+<td><code>Erro ao iniciar middleware</code></td>
+<td>Leia a exceção abaixo; costuma ser configuração inválida ou porta ocupada</td>
+</tr>
+<tr>
+<td><code>Thirdpart selecionado nao sera iniciado porque ha propriedades obrigatorias faltando</code></td>
+<td>Preencha os campos listados</td>
+</tr>
+<tr>
+<td><code>Configuração ausente: 'seniorx.driver_key'. Cliente WS não será iniciado.</code></td>
+<td>Preencha a driver key</td>
+</tr>
+<tr>
+<td><code>ClientCSMCommunication nao foi registrado para o fluxo SeniorXT.</code></td>
+<td>Configuração Senior XT incompleta</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conexao-com-a-plataforma">Conexão com a plataforma<a class="headerlink" href="#conexao-com-a-plataforma" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mensagem</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Attempting SeniorXT reconnection. Attempt {n}.</code></td>
+<td>Confira certificado, Driver ID, endereço e porta. Em XT é a principal evidência de queda</td>
+</tr>
+<tr>
+<td><code>Erro inesperado no cliente WS</code></td>
+<td>Verifique a saída <code>wss://</code> e proxy cortando o <em>upgrade</em></td>
+</tr>
+<tr>
+<td><code>Erro GET {Endpoint}</code> / <code>Erro POST {Endpoint}</code></td>
+<td>Confirme a URL da API e a conectividade</td>
+</tr>
+<tr>
+<td><code>Error replying to IsAliveCommand.</code></td>
+<td>A Senior pode marcar o driver como indisponível; verifique a rede</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dispositivos">Dispositivos<a class="headerlink" href="#dispositivos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mensagem</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Erro no keepalive do device {id}</code></td>
+<td>Equipamento inalcançável</td>
+</tr>
+<tr>
+<td><code>ConfigureDevices failed for device {id}</code></td>
+<td>Credenciais do equipamento ou ISAPI desabilitado</td>
+</tr>
+<tr>
+<td><code>Erro na resposta do acesso para o dispositivo {id}: {resposta}</code></td>
+<td>O equipamento recusou a resposta; o motivo vem no texto</td>
+</tr>
+<tr>
+<td><code>Device {id} not found for pendency {p}</code></td>
+<td>Dispositivo não cadastrado ou não associado na Senior</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cargas-e-eventos">Cargas e eventos<a class="headerlink" href="#cargas-e-eventos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mensagem</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Carga facial \| ... ERRO {pessoa} — {motivo}</code></td>
+<td>O motivo diz: foto ausente, formato ou rosto não detectado</td>
+</tr>
+<tr>
+<td><code>&lt;Tipo&gt; \| Pendency: ... - Not implemented</code></td>
+<td>Tipo de pendência não tratado nesta versão; anote o tipo e acione o suporte</td>
+</tr>
+<tr>
+<td><code>Evento movido para dead-letter</code></td>
+<td>Exige ação manual</td>
+</tr>
+<tr>
+<td><code>Arquivo de retry invalido {arquivo}</code></td>
+<td>Se recorrente, investigue o disco</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Segredos são mascarados</p>
+<p>Chave de integração, senha e token são substituídos antes da gravação. O log
+pode conter identificadores de pessoa — confira antes de enviar para fora.</p>
+</div>
+<hr />
+<h2 id="perguntas-frequentes">Perguntas frequentes<a class="headerlink" href="#perguntas-frequentes" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>O que acontece se a Senior cair? As catracas continuam liberando?</summary>
+<p>Não. O acesso é negado. Os equipamentos operam em verificação remota: a
+decisão é sempre do servidor. Liberação local durante quedas não é
+configuração — seria mudança de produto. Combine isso com o cliente antes da
+instalação.</p>
+</details>
+<details class="question">
+<summary>Perco os eventos das passagens durante a queda?</summary>
+<p>Não. São gravados localmente e reenviados quando a conexão volta. A exceção é
+a passagem que ocorre com o <strong>driver parado</strong>: aí o equipamento não tem para
+quem entregar.</p>
+</details>
+<details class="question">
+<summary>Preciso instalar o .NET na máquina?</summary>
+<p>Sim. O instalador requer o ASP.NET Core Runtime 9.0 x64 e confere sua
+presença antes de prosseguir.</p>
+</details>
+<details class="question">
+<summary>Ao atualizar, preciso reconfigurar?</summary>
+<p>Não. O <code>middleware.properties</code> só é escrito se ainda não existir.</p>
+</details>
+<details class="question">
+<summary>Desinstalar apaga minha configuração?</summary>
+<p>Sim. A desinstalação remove o diretório inteiro, com configuração,
+certificado, logs e eventos não entregues. Faça backup antes.</p>
+</details>
+<details class="question">
+<summary>Quando alguém é desligado, a face sai do equipamento?</summary>
+<p>Em <strong>Senior XT</strong>, sim: a carga é incremental reconciliada. Em <strong>Senior X</strong>,
+não: a carga é <em>upsert</em>, e a remoção precisa ser feita por outro meio.
+Preveja isso no processo de desligamento.</p>
+</details>
+<details class="question">
+<summary>Como monitoro a integração em Senior XT?</summary>
+<p>Por <code>offlineDevices</code> em <code>/diagnostic/data</code> e pela presença de
+<code>Attempting SeniorXT reconnection</code> no log. Em XT o <code>/health</code> cobre o serviço
+do driver.</p>
+</details>
+<details class="question">
+<summary>O driver avisa quando algo cai?</summary>
+<p>Não. Não há e-mail nem push. O monitoramento do cliente precisa consultar.</p>
+</details>
+<details class="question">
+<summary>Posso reaproveitar a mesma driver key em outro cliente?</summary>
+<p>Não. Ela identifica a instalação no Senior X e é segredo.</p>
+</details>
+<details class="question">
+<summary>Onde vejo a versão instalada?</summary>
+<p>No topo do painel de diagnóstico, ou no campo <code>version</code> de
+<code>/diagnostic/data</code>.</p>
+</details>
+<hr />
+<h2 id="antes-de-abrir-um-chamado">Antes de abrir um chamado<a class="headerlink" href="#antes-de-abrir-um-chamado" title="Permanent link">&para;</a></h2>
+<p>Junte:</p>
+<ul>
+<li>Log do dia — <code>log\log-AAAAMMDD.txt</code></li>
+<li>Saída de <code>/diagnostic/data</code></li>
+<li>Versão do driver, plataforma e modelo do equipamento</li>
+<li>Horário aproximado da ocorrência</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Hikvision Driver 2.2.1 — Manual do produto
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.expand", "navigation.top", "navigation.tracking", "content.tabs.link", "content.code.copy", "search.highlight", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

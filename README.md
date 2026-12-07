@@ -32,3 +32,7 @@ O contador só é carregado em `https://douglasqs.github.io/tpp-manual/` (inclui
 ## Revisão antes da divulgação
 
 Confira a redação, a autorização de uso das capturas e os caminhos dos menus no TPP atual antes de divulgar o manual aos clientes.
+
+## Driver - Senior X/XT
+
+A página `driver-senior/` contém a cópia HTML das cinco páginas de https://rdmss.github.io/md-hikvision-manual/, com imagens, estilos, busca e o tema branco/vermelho local em `driver-senior/theme.css`. O conteúdo original foi preservado, incluindo a referência à versão 2.2.1. O download do instalador fornecido é identificado separadamente como versão 2.2.3. Os botões oferecem o instalador e o manual completo em ZIP. A publicação copia também a pasta `driver-senior/`.
