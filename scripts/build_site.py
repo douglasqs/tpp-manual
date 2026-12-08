@@ -20,6 +20,13 @@ def build_site(source=ROOT, destination=ROOT / "_site"):
     for name in ("assets", "downloads", "driver-senior"):
         shutil.copytree(source / name, destination / name, dirs_exist_ok=True)
     (destination / "index.html").write_text(html, encoding="utf-8")
+    # Driver pages share the homepage CSS and JS; version their relative URLs too.
+    for page in (destination / "driver-senior").rglob("*.html"):
+        content = page.read_text(encoding="utf-8")
+        for name in ("styles.css", "script.js"):
+            version = hashlib.sha256((source / name).read_bytes()).hexdigest()[:16]
+            content = content.replace(f'{name}"', f'{name}?v={version}"')
+        page.write_text(content, encoding="utf-8")
     theme = source / "driver-senior" / "theme.css"
     if theme.exists():
         version = hashlib.sha256(theme.read_bytes()).hexdigest()[:16]

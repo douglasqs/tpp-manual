@@ -1,555 +1,37 @@
-
 <!doctype html>
-<html lang="pt" class="no-js">
-  <head>
-    
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-        <meta name="description" content="Manual de instalação, configuração e operação do driver de integração entre controladoras Hikvision e as plataformas Senior X e Senior XT.">
-      
-      
-      
-      
-      
-        <link rel="next" href="guia-senior-x/">
-      
-      
-      <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.44">
-    
-    
-      
-        <title>Hikvision Driver — Manual</title>
-      
-    
-    
-      <link rel="stylesheet" href="assets/stylesheets/main.0253249f.min.css">
-      
-        
-        <link rel="stylesheet" href="assets/stylesheets/palette.06af60db.min.css">
-      
-      
-
-
-    
-    
-      
-    
-    
-      
-        
-        
-        
-        
-        
-      
-    
-    
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
-
-    
-    
-    
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf9">
+  <meta name="description" content="Manual de instalação, configuração e operação do Hikvision Driver 2.2.3 para Senior X e Senior XT.">
+  <title>Driver - Senior X/XT | Hikvision Driver 2.2.3</title>
+  <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="theme.css">
+  <script src="../script.js" defer></script>
 </head>
-  
-  
-    
-    
-      
-    
-    
-    
-    
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
-  
-    
-    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
-    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
-    <div data-md-component="skip">
-      
-        
-        <a href="#hikvision-driver" class="md-skip">
-          Pular para conteúdo
-        </a>
-      
-    </div>
-    <div data-md-component="announce">
-      
-    </div>
-    
-    
-      
-
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
-    <a href="." title="Hikvision Driver — Manual" class="md-header__button md-logo" aria-label="Hikvision Driver — Manual" data-md-component="logo"><img src="../assets/hikvision-logo.webp" width="154" height="45" alt="Hikvision"></a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-    </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            Hikvision Driver — Manual
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Início
-            
-          </span>
-        </div>
+<body class="driver-manual">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar"><div class="topinner"><a class="brand" href="index.html"><img src="../assets/hikvision-logo.webp" width="170" height="50" alt="Hikvision"><span>Driver - Senior X/XT<small>Manual de integração · v2.2.3</small></span></a><div class="header-actions"><button class="menu-toggle" type="button" aria-controls="manual-sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span>Índice</button><a class="portal" href="../index.html">Manual TPP <span aria-hidden="true">↗</span></a></div></div><div class="reading-line" aria-hidden="true"><span></span></div></header>
+  <button class="menu-backdrop" type="button" aria-label="Fechar índice" tabindex="-1" hidden></button>
+  <div class="layout">
+    <aside class="sidebar" id="manual-sidebar" aria-label="Índice do manual">
+      <div class="sidesticky">
+        <div class="sidebar-heading"><p class="overline" id="index-title">DRIVER SENIOR X/XT</p><button class="menu-close" type="button" aria-label="Fechar índice">×</button></div>
+        <div class="manual-pages" role="navigation" aria-label="Páginas do manual"><a href="index.html" aria-current="page">Início</a><a href="guia-senior-x/">Senior X</a><a href="guia-senior-xt/">Senior XT</a><a href="propriedades/">Propriedades</a><a href="problemas/">Problemas</a></div>
+        <p class="overline manual-toc-label">NESTA PÁGINA</p>
+        <nav aria-label="Capítulos de Visão geral"><span class="nav-indicator" aria-hidden="true"></span><a href="#inicio"><span class="nav-icon" aria-hidden="true">⌂</span><span>Visão geral</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="#baixar-driver"><span class="nav-icon" aria-hidden="true">↓</span><span>Download do driver</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="#como-a-integracao-funciona"><span class="nav-icon" aria-hidden="true">01</span><span>Como a integração funciona</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="#escolha-a-sua-plataforma"><span class="nav-icon" aria-hidden="true">02</span><span>Escolha a sua plataforma</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="#compatibilidade"><span class="nav-icon" aria-hidden="true">03</span><span>Compatibilidade</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="#as-tres-coisas-que-mais-causam-chamado"><span class="nav-icon" aria-hidden="true">04</span><span>As três coisas que mais causam chamado</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="#outras-paginas"><span class="nav-icon" aria-hidden="true">05</span><span>Outras páginas</span><span class="nav-arrow" aria-hidden="true">↗</span></a></nav>
+        <div class="sidebar-progress" hidden><div><span>Progresso de leitura</span><span class="progress-value">0%</span></div><div class="progress-track" aria-hidden="true"><span></span></div></div>
       </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      <label class="md-header__button md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Pesquisar">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Inicializando busca
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-    
-    
-  </nav>
-  
-</header>
-    
-    <div class="md-container" data-md-component="container">
-      
-      
-        
-          
-        
-      
-      <main class="md-main" data-md-component="main">
-        <div class="md-main__inner md-grid">
-          
-            
-              
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-
-
-<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="." title="Hikvision Driver — Manual" class="md-nav__button md-logo" aria-label="Hikvision Driver — Manual" data-md-component="logo">
-      
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
-
-    </a>
-    Hikvision Driver — Manual
-  </label>
-  
-  <ul class="md-nav__list" data-md-scrollfix>
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  <span class="md-ellipsis">
-    Início
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="." class="md-nav__link md-nav__link--active">
-        
-  
-  <span class="md-ellipsis">
-    Início
-  </span>
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Índice">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Índice
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#como-a-integracao-funciona" class="md-nav__link">
-    <span class="md-ellipsis">
-      Como a integração funciona
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#escolha-a-sua-plataforma" class="md-nav__link">
-    <span class="md-ellipsis">
-      Escolha a sua plataforma
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Escolha a sua plataforma">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#guia-senior-x" class="md-nav__link">
-    <span class="md-ellipsis">
-      Guia Senior X
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#guia-senior-xt" class="md-nav__link">
-    <span class="md-ellipsis">
-      Guia Senior XT
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#compatibilidade" class="md-nav__link">
-    <span class="md-ellipsis">
-      Compatibilidade
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#as-tres-coisas-que-mais-causam-chamado" class="md-nav__link">
-    <span class="md-ellipsis">
-      As três coisas que mais causam chamado
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#outras-paginas" class="md-nav__link">
-    <span class="md-ellipsis">
-      Outras páginas
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="guia-senior-x/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Guia Senior X
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="guia-senior-xt/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Guia Senior XT
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="propriedades/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Propriedades
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="problemas/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Problemas
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-  </ul>
-</nav>
-                  </div>
-                </div>
-              </div>
-            
-            
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Índice">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Índice
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#como-a-integracao-funciona" class="md-nav__link">
-    <span class="md-ellipsis">
-      Como a integração funciona
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#escolha-a-sua-plataforma" class="md-nav__link">
-    <span class="md-ellipsis">
-      Escolha a sua plataforma
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Escolha a sua plataforma">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#guia-senior-x" class="md-nav__link">
-    <span class="md-ellipsis">
-      Guia Senior X
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#guia-senior-xt" class="md-nav__link">
-    <span class="md-ellipsis">
-      Guia Senior XT
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#compatibilidade" class="md-nav__link">
-    <span class="md-ellipsis">
-      Compatibilidade
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#as-tres-coisas-que-mais-causam-chamado" class="md-nav__link">
-    <span class="md-ellipsis">
-      As três coisas que mais causam chamado
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#outras-paginas" class="md-nav__link">
-    <span class="md-ellipsis">
-      Outras páginas
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
-          
-          
-            <div class="md-content" data-md-component="content">
-              <section class="driver-tools" aria-label="Downloads do driver e do manual">
-<strong>Driver - Senior X/XT</strong>
-<p>Download disponível: versão <strong>2.2.3</strong> (ZIP, 3,71 MiB). O texto original do manual foi preservado e faz referência à versão 2.2.1.</p>
-<div class="driver-actions"><a class="driver-button" href="../downloads/Hikvision%20Driver-Setup-2.2.3-Leve.zip" download>Baixar driver 2.2.3 (.zip) ↓</a><a class="driver-button secondary" href="../downloads/Manual-Driver-Senior-X-XT.zip" download>Baixar manual (.zip) ↓</a></div>
-<p>Fonte: <a href="https://rdmss.github.io/md-hikvision-manual/" target="_blank" rel="noopener noreferrer">manual original</a>.</p>
-</section>
-<article class="md-content__inner md-typeset">
-                
-                  
-
-
-<h1 id="hikvision-driver">Hikvision Driver<a class="headerlink" href="#hikvision-driver" title="Permanent link">&para;</a></h1>
-<p>Driver que conecta controladoras de acesso <strong>Hikvision</strong> (linha DS-K) às
+    </aside>
+    <main id="conteudo">
+      <section class="intro manual-intro" id="inicio"><p class="eyebrow">HIKVISION DRIVER · SENIOR X/XT</p><h1 id="hikvision-driver">Driver - Senior X/XT</h1><div class="manual-content intro-copy"><p class="lead">Driver que conecta controladoras de acesso <strong>Hikvision</strong> (linha DS-K) às
 plataformas de gestão de acesso da <strong>Senior</strong>. Roda como serviço Windows, num
 servidor dentro da rede do cliente.</p>
-<hr />
-<h2 id="como-a-integracao-funciona">Como a integração funciona<a class="headerlink" href="#como-a-integracao-funciona" title="Permanent link">&para;</a></h2>
-<p>Vale entender isto antes de instalar — quase todo problema de campo faz sentido
+
+</div></section>
+      <section class="chapter download-card driver-download" id="baixar-driver"><div><span class="chapter-number">VERSÃO 2.2.3</span><h2>Hikvision Driver</h2><p>Instalador para Senior X e Senior XT · ZIP, 3,71 MiB</p></div><a class="download-button" href="../downloads/Hikvision%20Driver-Setup-2.2.3-Leve.zip" download>Baixar driver 2.2.3 <span aria-hidden="true">↓</span></a></section>
+      <section class="chapter manual-content" id="como-a-integracao-funciona"><div class="chapter-head"><span class="chapter-number">01 / INÍCIO</span><h2>Como a integração funciona</h2></div><p>Vale entender isto antes de instalar — quase todo problema de campo faz sentido
 depois que este desenho está claro.</p>
 <p>Numa instalação comum, a catraca decide sozinha quem passa: ela guarda a lista
 de pessoas autorizadas e compara. <strong>Aqui não.</strong> Neste modelo, chamado
@@ -573,29 +55,25 @@ dos equipamentos Hikvision) de um lado, e o protocolo da Senior do outro.</p>
 <li><strong>Vigia a saúde da frota</strong>, avisando a Senior quando um equipamento fica
   inacessível.</li>
 <li><strong>Guarda os eventos</strong> que não conseguiu entregar, reenviando depois.</li>
-</ul>
-<hr />
-<h2 id="escolha-a-sua-plataforma">Escolha a sua plataforma<a class="headerlink" href="#escolha-a-sua-plataforma" title="Permanent link">&para;</a></h2>
-<p>Cada guia leva do zero até a catraca funcionando. Leia só o da sua instalação —
+</ul></section>
+      <section class="chapter manual-content" id="escolha-a-sua-plataforma"><div class="chapter-head"><span class="chapter-number">02 / INÍCIO</span><h2>Escolha a sua plataforma</h2></div><p>Cada guia leva do zero até a catraca funcionando. Leia só o da sua instalação —
 os dois são independentes.</p>
 <div class="grid cards">
 <ul>
 <li>
-<h3 id="guia-senior-x"><a href="guia-senior-x/">Guia Senior X</a><a class="headerlink" href="#guia-senior-x" title="Permanent link">&para;</a></h3>
+<h3 id="guia-senior-x"><a href="guia-senior-x/">Guia Senior X</a></h3>
 <p>A Senior está <strong>na nuvem</strong>. O driver conversa com ela pela internet.</p>
 </li>
 <li>
-<h3 id="guia-senior-xt"><a href="guia-senior-xt/">Guia Senior XT</a><a class="headerlink" href="#guia-senior-xt" title="Permanent link">&para;</a></h3>
+<h3 id="guia-senior-xt"><a href="guia-senior-xt/">Guia Senior XT</a></h3>
 <p>Há uma <strong>Concentradora</strong> na rede do cliente. O driver conversa com ela
 localmente.</p>
 </li>
 </ul>
 </div>
 <p>Na dúvida sobre qual é o caso, pergunte a quem contratou a Senior: quem usa
-Senior XT sabe que tem uma Concentradora instalada.</p>
-<hr />
-<h2 id="compatibilidade">Compatibilidade<a class="headerlink" href="#compatibilidade" title="Permanent link">&para;</a></h2>
-<table>
+Senior XT sabe que tem uma Concentradora instalada.</p></section>
+      <section class="chapter manual-content" id="compatibilidade"><div class="chapter-head"><span class="chapter-number">03 / INÍCIO</span><h2>Compatibilidade</h2></div><div class="manual-table" role="region" aria-label="Tabela de dados" tabindex="0"><table>
 <thead>
 <tr>
 <th>Item</th>
@@ -605,7 +83,7 @@ Senior XT sabe que tem uma Concentradora instalada.</p>
 <tbody>
 <tr>
 <td>Versão do driver</td>
-<td><strong>2.2.1</strong></td>
+<td><strong>2.2.3</strong></td>
 </tr>
 <tr>
 <td>Sistema operacional</td>
@@ -628,10 +106,8 @@ Senior XT sabe que tem uma Concentradora instalada.</p>
 <td><code>HIKVISION-DRIVER</code></td>
 </tr>
 </tbody>
-</table>
-<hr />
-<h2 id="as-tres-coisas-que-mais-causam-chamado">As três coisas que mais causam chamado<a class="headerlink" href="#as-tres-coisas-que-mais-causam-chamado" title="Permanent link">&para;</a></h2>
-<p>Se você ler só isto antes de instalar, já evita a maioria dos problemas.</p>
+</table></div></section>
+      <section class="chapter manual-content" id="as-tres-coisas-que-mais-causam-chamado"><div class="chapter-head"><span class="chapter-number">04 / INÍCIO</span><h2>As três coisas que mais causam chamado</h2></div><p>Se você ler só isto antes de instalar, já evita a maioria dos problemas.</p>
 <div class="admonition danger">
 <p class="admonition-title">1. O equipamento precisa alcançar o driver</p>
 <p>A parte que engana: liberar o firewall <strong>do servidor para a catraca</strong> parece
@@ -655,78 +131,15 @@ Ver <a href="propriedades/#propriedades-extensiveis">Propriedades</a>.</p>
 negando todo mundo. Não existe modo de contingência que libere localmente.</p>
 <p><strong>Combine isso com o cliente antes de instalar.</strong> É a conversa que ninguém
 quer ter no meio de uma indisponibilidade.</p>
-</div>
-<hr />
-<h2 id="outras-paginas">Outras páginas<a class="headerlink" href="#outras-paginas" title="Permanent link">&para;</a></h2>
-<ul>
+</div></section>
+      <section class="chapter manual-content" id="outras-paginas"><div class="chapter-head"><span class="chapter-number">05 / INÍCIO</span><h2>Outras páginas</h2></div><ul>
 <li><strong><a href="propriedades/">Propriedades</a></strong> — o que cada parâmetro faz, tanto na
   configuração do driver quanto no cadastro da Senior</li>
 <li><strong><a href="problemas/">Problemas</a></strong> — sintoma, causa e ação; o que cada mensagem de
   log quer dizer</li>
-</ul>
-
-
-
-
-
-
-
-
-
-
-
-
-                
-              </article>
-            </div>
-          
-          
-  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
-
-<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
-        </div>
-        
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  Voltar para o topo
-</button>
-        
-      </main>
-      
-        <footer class="md-footer">
-  
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Hikvision Driver 2.2.1 — Manual do produto
-    </div>
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
-      
-    </div>
+</ul></section>
+      <footer><span>Hikvision Driver 2.2.3</span><a href="#inicio">Voltar ao início ↑</a></footer>
+    </main>
   </div>
-</footer>
-      
-    </div>
-    <div class="md-dialog" data-md-component="dialog">
-      <div class="md-dialog__inner md-typeset"></div>
-    </div>
-    
-    
-    <script id="__config" type="application/json">{"base": ".", "features": ["navigation.expand", "navigation.top", "navigation.tracking", "content.tabs.link", "content.code.copy", "search.highlight", "search.suggest", "toc.follow"], "search": "assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}}</script>
-    
-    
-      <script src="assets/javascripts/bundle.83f73b43.min.js"></script>
-      
-    
-  </body>
+</body>
 </html>

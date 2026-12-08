@@ -84,8 +84,10 @@
     companyList.append(fragment);
   }
 
-  renderCompanies();
-  companySearch.addEventListener('input', () => renderCompanies(companySearch.value));
+  if (companyList && companySearch) {
+    renderCompanies();
+    companySearch.addEventListener('input', () => renderCompanies(companySearch.value));
+  }
 
   function setMenu(open, restoreFocus = true) {
     menuOpen = open && mobile.matches;
@@ -146,7 +148,8 @@
       setMenu(false, false);
       const heading = document.querySelector(link.hash).querySelector('h1, h2');
       heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
+      // Restore heading focus after the browser follows the chapter anchor.
+      window.requestAnimationFrame(() => heading.focus({ preventScroll: true }));
       heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
     });
   });

@@ -35,4 +35,4 @@ Confira a redação, a autorização de uso das capturas e os caminhos dos menus
 
 ## Driver - Senior X/XT
 
-A página `driver-senior/` contém a cópia HTML das cinco páginas de https://rdmss.github.io/md-hikvision-manual/, com imagens, estilos, busca e o tema branco/vermelho local em `driver-senior/theme.css`. O conteúdo original foi preservado, incluindo a referência à versão 2.2.1. O download do instalador fornecido é identificado separadamente como versão 2.2.3. Os botões oferecem o instalador e o manual completo em ZIP. A publicação copia também a pasta `driver-senior/`.
+A página `driver-senior/` reúne o manual da integração para Senior X e Senior XT, propriedades e solução de problemas. Todas as referências do manual apontam para a versão 2.2.3. O layout usa `styles.css` e `script.js` da página inicial, com estilos complementares em `driver-senior/theme.css`, o mesmo menu responsivo, indicador animado e progresso de leitura. O índice separa os guias dos capítulos da página atual. Apenas o instalador é oferecido para download.
