@@ -25,7 +25,13 @@ jobs:
         run: python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 
       - name: Atualizar dados da planilha
+        id: update-directory
+        continue-on-error: ${{ github.event_name != 'schedule' }}
         run: python3 scripts/update_companies.py
+
+      - name: Avisar que a lista anterior será mantida
+        if: steps.update-directory.outcome == 'failure' && github.event_name != 'schedule'
+        run: echo "::warning::Não foi possível atualizar a planilha. O site será publicado com a última lista válida de empresas."
 
       - name: Publicar novos dados no repositório
         run: |
